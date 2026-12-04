@@ -1,10 +1,87 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Carte{% endblock %}
 
-{% block content %}
-<section class="card" aria-labelledby="titre-carte">
-  <h1 id="titre-carte">Carte</h1>
-  <p>La carte interactive arrive avec la refonte de l'interface.</p>
-</section>
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/leaflet.markercluster/MarkerCluster.css' %}">
+  <link rel="stylesheet" href="{% static 'css/map.css' %}">
 {% endblock %}
+
+{% block body_class %}page-map{% endblock %}
+
+{% block main_class %}map-layout{% endblock %}
+
+{% block content %}
+<h1 class="visually-hidden">Carte des points de distribution</h1>
+
+<button type="button" class="panel-toggle button" aria-expanded="false" aria-controls="panneau">
+  Filtres et résultats
+</button>
+
+<aside id="panneau" class="map-panel" aria-label="Filtres et fiche">
+  <button type="button" class="panel-close button button--ghost" data-panel-close>Voir la carte</button>
+  <section class="panel-section" aria-labelledby="titre-filtres" data-filters>
+    <h2 id="titre-filtres">Filtrer</h2>
+    <form data-filter-form novalidate>
+      <div class="field">
+        <label for="recherche">Rechercher</label>
+        <input id="recherche" name="q" type="search" placeholder="Nom, adresse, exploitant"
+               autocomplete="off" maxlength="100">
+      </div>
+      <div class="field">
+        <label for="province">Province</label>
+        <select id="province" name="province"><option value="">Toutes les provinces</option></select>
+      </div>
+      <div class="field">
+        <label for="territoire">Territoire</label>
+        <select id="territoire" name="territory" disabled><option value="">Tous les territoires</option></select>
+      </div>
+      <div class="field">
+        <label for="secteur">Secteur</label>
+        <select id="secteur" name="sector" disabled><option value="">Tous les secteurs</option></select>
+      </div>
+      <fieldset class="field">
+        <legend>Types de point</legend>
+        <div class="type-list" data-type-list></div>
+      </fieldset>
+      <div class="field">
+        <label for="statut">Statut</label>
+        <select id="statut" name="status">
+          <option value="">Tous les statuts</option>
+          <option value="operational">Opérationnelle</option>
+          <option value="under_works">En travaux</option>
+          <option value="closed">Fermée temporairement</option>
+        </select>
+      </div>
+      <div class="panel-actions">
+        <button type="reset" class="button button--ghost">Réinitialiser</button>
+        <button type="button" class="button button--ghost" data-locate>Me localiser</button>
+      </div>
+    </form>
+    <p class="result-count" data-result-count role="status" aria-live="polite">Chargement des points…</p>
+  </section>
+
+  <section class="panel-section station-card" data-station-card hidden aria-labelledby="titre-fiche">
+    <div class="station-card__header">
+      <h2 id="titre-fiche" tabindex="-1" data-station-title></h2>
+      <button type="button" class="icon-button" data-station-close aria-label="Fermer la fiche">×</button>
+    </div>
+    <div data-station-body></div>
+  </section>
+</aside>
+
+<div class="map-wrapper">
+  <div id="carte" class="map" role="application" aria-label="Carte interactive des points de distribution"></div>
+  <div class="map-legend" data-legend aria-label="Légende"></div>
+  <p class="map-error" data-map-error role="alert" hidden></p>
+</div>
+
+{{ map_config|json_script:"map-config" }}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'vendor/leaflet.markercluster/leaflet.markercluster.js' %}"></script>
+<script type="module" src="{% static 'js/map.js' %}"></script>
+{% endblock %}
+
+{% block footer %}{% endblock %}

@@ -1,0 +1,196 @@
+/* Page carte : panneau latéral (tiroir sur mobile), carte plein écran, légende. */
+:root {
+  --panel-width: 22rem;
+  --ocean: #dcebf2;
+  --land: #f7f4ec;
+}
+
+.page-map { height: 100vh; height: 100dvh; overflow: hidden; }
+.page-map .messages { position: absolute; top: 4rem; left: 50%; transform: translateX(-50%); z-index: 900; }
+
+.map-layout {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--panel-width) 1fr;
+  margin: 0;
+}
+
+.map-panel {
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid #d5dde2;
+  padding: 1.25rem;
+}
+
+.panel-section h2 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--hydro-900); }
+.panel-section + .panel-section { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e3e8eb; }
+
+.map-panel fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.map-panel legend { font-weight: 600; margin-bottom: .35rem; padding: 0; }
+.map-panel select:disabled { background: #eef2f4; color: var(--muted); }
+
+.type-list { display: grid; gap: .35rem; }
+.map-panel .type-option { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 400; cursor: pointer; }
+.type-option input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--hydro-600); }
+.type-option .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.swatch {
+  display: inline-block;
+  width: .9rem;
+  height: .9rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  flex: none;
+}
+
+.panel-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.panel-actions .button { padding: .5rem .9rem; }
+.result-count { margin: 1rem 0 0; font-weight: 600; color: var(--hydro-900); }
+
+.map-wrapper { position: relative; min-height: 0; }
+.map { width: 100%; height: 100%; background: var(--ocean); }
+.leaflet-container { font: inherit; }
+.leaflet-container a { color: var(--hydro-700); }
+
+.map-legend {
+  position: absolute;
+  right: .75rem;
+  bottom: 1.75rem;
+  z-index: 500;
+  display: grid;
+  gap: .3rem;
+  padding: .6rem .8rem;
+  background: rgb(255 255 255 / 0.95);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgb(11 42 60 / 0.2);
+  font-size: .875rem;
+}
+.map-legend__item { display: flex; align-items: center; gap: .45rem; }
+
+.map-error {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  margin: 0;
+  padding: .75rem 1rem;
+  background: #fef3f2;
+  color: var(--danger);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+/* Marqueurs et groupes ----------------------------------------------------------------- */
+.station-marker { background: none; border: 0; }
+.station-marker span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+.station-marker--active span { outline: 3px solid var(--fuel-500); outline-offset: 1px; }
+
+.cluster-marker { background: none; border: 0; }
+.cluster-marker span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--hydro-900);
+  color: #fff;
+  font-weight: 700;
+  font-size: .9rem;
+  border: 3px solid rgb(255 255 255 / 0.85);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.area-label {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--hydro-900);
+  font-weight: 600;
+  font-size: .8rem;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+}
+.area-label::before { display: none; }
+
+/* Fiche station -------------------------------------------------------------------------- */
+.station-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.station-card__header h2 { margin-bottom: .5rem; }
+.station-card__header h2:focus { outline: none; }
+.icon-button {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #c4ced4;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.icon-button:hover { background: var(--hydro-100); }
+
+.badge {
+  display: inline-block;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  background: var(--hydro-100);
+  color: var(--hydro-900);
+}
+.badge--operational { background: #dcfae6; color: #05603a; }
+.badge--under_works { background: #fef0c7; color: #93370d; }
+.badge--closed { background: #fee4e2; color: #912018; }
+
+.station-details { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin: 1rem 0; }
+.station-details dt { color: var(--muted); }
+.station-details dd { margin: 0; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .25rem 0 0; padding: 0; }
+.tag-list li { padding: .1rem .5rem; border-radius: 6px; background: #eef2f4; font-size: .85rem; }
+
+.panel-toggle, .panel-close { display: none; }
+
+/* Mobile : la carte occupe l'écran, le panneau devient un tiroir ---------------------- */
+@media (max-width: 47.99rem) {
+  .map-layout { display: block; }
+  .map-wrapper { height: 100%; }
+  .panel-toggle {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    z-index: 700;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  }
+  .panel-close { display: block; width: 100%; margin-bottom: 1rem; }
+  .map-panel {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1100; /* au-dessus des contrôles Leaflet (1000) */
+    max-height: 75%;
+    border-right: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.2);
+    transform: translateY(105%);
+    transition: transform .25s ease;
+  }
+  .map-panel.is-open { transform: translateY(0); }
+  .map-legend { bottom: 4.5rem; right: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-panel { transition: none; }
+}
+
+.station-card__subtitle { margin: 1rem 0 .25rem; font-size: .95rem; color: var(--hydro-900); }
