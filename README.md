@@ -4,8 +4,17 @@ Géoportail de visualisation des stations-service, dépôts et points de vente d
 l'échelle d'un pays, avec filtrage par province, territoire et secteur. Conçu à l'origine pour la
 RDC, il est livré avec un pays fictif pour la démonstration.
 
-> 🚧 Refonte en cours : la structure du projet est en place, les fonctionnalités sont réintégrées
-> progressivement.
+![Carte interactive HydroPortail](docs/capture-carte.jpg)
+
+## Fonctionnalités
+
+- Carte interactive (Leaflet) : marqueurs regroupés, légende, contours des zones.
+- Filtres en cascade province › territoire › secteur, recherche (nom, adresse, exploitant), types de
+  point avec compteurs, statut.
+- Fiche détaillée de chaque point : exploitant, adresse, horaires, capacité, produits, services.
+- Interface en français, utilisable au clavier et sur mobile (panneau en tiroir).
+- Comptes utilisateurs (connexion par email), protection contre le brute force.
+- API JSON / GeoJSON documentée (OpenAPI).
 
 ## À propos du projet
 
@@ -28,6 +37,7 @@ démonstration. Voir [`data/demo/`](data/demo/README.md).
 - Python 3.12, Django 5.2 LTS, GeoDjango
 - PostgreSQL 17 + PostGIS 3.5
 - django-environ, WhiteNoise, Gunicorn
+- Leaflet 1.9 et Leaflet.markercluster, auto-hébergés (aucun CDN)
 - Docker Compose, uv, Ruff, pytest
 
 ## Démarrage rapide
@@ -46,6 +56,9 @@ docker compose exec web python manage.py createsuperuser
 
 L'application est servie sur <http://localhost:8000> (administration : `/admin/`). Si le port
 8000 est déjà pris, lancer `WEB_PORT=8010 docker compose up -d`.
+
+Par défaut, la carte n'affiche que les limites du pays fictif, sans fond de carte externe. Pour
+des données réelles, définir `MAP_TILE_URL` et `MAP_TILE_ATTRIBUTION` (voir `.env.example`).
 
 ## API
 
@@ -88,7 +101,7 @@ templates/       # gabarits globaux
 static/          # ressources statiques sources
 data/demo/       # jeu de données fictif (GeoJSON)
 scripts/         # outils (génération des données de démonstration)
-docs/            # illustrations
+docs/            # illustrations et captures
 tests/
 ```
 
