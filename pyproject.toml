@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 dependencies = [
-    "django>=5.2,<5.3",
+    "django>=5.2,<6.2",
     "django-axes>=8.0",
     "django-environ>=0.11",
     "django-ninja>=1.4",
