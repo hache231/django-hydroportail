@@ -47,6 +47,25 @@ docker compose exec web python manage.py createsuperuser
 L'application est servie sur <http://localhost:8000> (administration : `/admin/`). Si le port
 8000 est déjà pris, lancer `WEB_PORT=8010 docker compose up -d`.
 
+## API
+
+API JSON en lecture seule ([django-ninja](https://django-ninja.dev/)), réservée aux utilisateurs
+connectés. Documentation OpenAPI interactive sur `/api/docs` (membres du staff).
+
+| Méthode | Route | Description |
+|---|---|---|
+| GET | `/api/provinces` | Provinces (point central, emprise) |
+| GET | `/api/territories?province=P03` | Territoires, filtrables par province |
+| GET | `/api/sectors?territory=P03-T02` | Secteurs, filtrables par territoire |
+| GET | `/api/station-types` | Types de point (station-service, dépôt, détaillant) |
+| GET | `/api/boundaries/{province\|territory\|sector}?parent=` | Limites simplifiées en GeoJSON |
+| GET | `/api/stations` | Points de distribution en GeoJSON |
+| GET | `/api/stations/{code}` | Détail d'un point (produits, services, sources) |
+
+Filtres de `/api/stations` : `province`, `territory`, `sector` (codes), `type` (identifiant),
+`status` (`operational`, `under_works`, `closed`), `q` (nom, adresse ou exploitant),
+`bbox=min_lon,min_lat,max_lon,max_lat` et `limit` (5 000 au maximum).
+
 ## Qualité
 
 ```bash
