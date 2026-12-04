@@ -1,5 +1,12 @@
 # HydroPortail
 
+[![CI](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml/badge.svg)](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![Django 5.2 LTS](https://img.shields.io/badge/django-5.2%20LTS-0C4B33?logo=django&logoColor=white)
+![PostGIS](https://img.shields.io/badge/PostGIS-3.5-336791?logo=postgresql&logoColor=white)
+![Couverture](https://img.shields.io/badge/couverture-99%25-brightgreen)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Géoportail de visualisation des stations-service, dépôts et points de vente d'hydrocarbures à
 l'échelle d'un pays, avec filtrage par province, territoire et secteur. Conçu à l'origine pour la
 RDC, il est livré avec un pays fictif pour la démonstration.
@@ -97,6 +104,22 @@ clés privées, secrets avec gitleaks). À activer une fois après le clonage :
 uv run pre-commit install
 ```
 
+## Intégration continue et déploiement
+
+Chaque push et chaque pull request déclenchent [GitHub Actions](.github/workflows/ci.yml) :
+
+| Job | Contrôles |
+|---|---|
+| Lint et secrets | hooks pre-commit (ruff, gitleaks sur tout l'historique, fichiers) |
+| Audit des dépendances | `pip-audit` sur les dépendances de production |
+| Typage et tests | mypy, migrations à jour, pytest + couverture sur PostGIS, `check --deploy` strict |
+| Image de production | construction de l'image `prod` et sonde `/healthz/` |
+
+[Dependabot](.github/dependabot.yml) propose chaque semaine les mises à jour (Python, actions, Docker).
+
+Un exemple de mise en production sur un serveur unique (Caddy avec HTTPS automatique, Gunicorn,
+PostGIS, sauvegardes) est décrit dans [docs/deploiement.md](docs/deploiement.md).
+
 ## Structure
 
 ```
@@ -109,7 +132,8 @@ templates/       # gabarits globaux
 static/          # ressources statiques sources
 data/demo/       # jeu de données fictif (GeoJSON)
 scripts/         # outils (génération des données de démonstration)
-docs/            # illustrations et captures
+deploy/          # exemple de production (compose, Caddy)
+docs/            # déploiement, illustrations et captures
 tests/
 ```
 
