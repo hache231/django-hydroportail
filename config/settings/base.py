@@ -128,6 +128,13 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 
+# --- Carte ------------------------------------------------------------------
+
+# Fond de carte optionnel (ex. https://tile.openstreetmap.org/{z}/{x}/{y}.png). Vide par défaut :
+# le pays de démonstration est fictif, la carte n'affiche alors que ses propres limites.
+MAP_TILE_URL = env("MAP_TILE_URL", default="")
+MAP_TILE_ATTRIBUTION = env("MAP_TILE_ATTRIBUTION", default="")
+
 # --- Journalisation ---------------------------------------------------------
 
 LOGGING = {
