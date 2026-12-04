@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Compte temporairement bloqué{% endblock %}
+
+{% block content %}
+<section class="card card--narrow" aria-labelledby="titre-blocage">
+  <h1 id="titre-blocage">Trop de tentatives</h1>
+  <p role="alert">
+    Pour votre sécurité, les connexions sont suspendues après plusieurs échecs.
+    Réessayez dans une heure.
+  </p>
+  <p><a href="{% url 'core:home' %}">Retour à l'accueil</a></p>
+</section>
+{% endblock %}

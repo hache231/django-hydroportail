@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<section class="card card--narrow" aria-labelledby="titre-connexion">
+  <h1 id="titre-connexion">Se connecter</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/form.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="button">Se connecter</button>
+  </form>
+  <p class="card__footer">Pas encore de compte ? <a href="{% url 'accounts:signup' %}">Créer un compte</a></p>
+</section>
+{% endblock %}
