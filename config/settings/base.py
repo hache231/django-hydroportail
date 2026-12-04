@@ -34,6 +34,7 @@ LOCAL_APPS = [
 
 THIRD_PARTY_APPS = [
     "axes",
+    "ninja",  # commande export_openapi_schema et Swagger UI servi localement
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS

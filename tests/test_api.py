@@ -185,3 +185,31 @@ def test_unknown_station_returns_404(api):
 
     assert response.status_code == 404
     assert response.json() == {"detail": "Point introuvable."}
+
+
+def test_committed_openapi_schema_is_up_to_date():
+    import json
+    from pathlib import Path
+
+    from django.conf import settings
+
+    from apps.geoportal.api import api as ninja_api
+
+    committed = json.loads((Path(settings.BASE_DIR) / "docs" / "openapi.json").read_text())
+
+    assert committed == json.loads(json.dumps(ninja_api.get_openapi_schema())), (
+        "Schéma obsolète : lancer `python manage.py export_openapi_schema "
+        "--api apps.geoportal.api.api --indent 2 --output docs/openapi.json`"
+    )
+
+
+def test_docs_are_served_to_staff_without_cdn(client):
+    staff = get_user_model().objects.create_user(
+        email="staff@example.org", password="x" * 12, is_staff=True
+    )
+    client.force_login(staff)
+
+    html = client.get("/api/docs").content.decode()
+
+    assert "swagger" in html.lower()
+    assert "cdn.jsdelivr.net" not in html
