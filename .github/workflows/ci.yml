@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint et secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # gitleaks analyse tout l'historique
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Hooks pre-commit (ruff, gitleaks, contrôles de fichiers)
+        run: uv run --group dev pre-commit run --all-files --show-diff-on-failure
+
+  audit:
+    name: Audit des dépendances
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: pip-audit (dépendances de production)
+        run: |
+          uv export --format requirements-txt --no-dev --no-emit-project -o requirements.txt
+          uvx pip-audit -r requirements.txt --disable-pip --require-hashes
+
+  test:
+    name: Typage et tests (PostGIS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construire l'image de développement
+        run: docker compose build web
+
+      - name: Démarrer PostGIS
+        run: docker compose up -d --wait db
+
+      - name: mypy
+        run: docker compose run --rm --no-deps web mypy
+
+      - name: Migrations à jour
+        run: docker compose run --rm web python manage.py makemigrations --check --dry-run
+
+      - name: Tests et couverture
+        run: docker compose run --rm web pytest --cov --cov-report=term
+
+      - name: Vérification de déploiement (settings de production)
+        run: |
+          docker compose run --rm --no-deps \
+            -e DJANGO_SETTINGS_MODULE=config.settings.prod \
+            -e DJANGO_SECRET_KEY="ci-$(openssl rand -hex 32)" \
+            -e DJANGO_ALLOWED_HOSTS=example.org \
+            -e DJANGO_CSRF_TRUSTED_ORIGINS=https://example.org \
+            -e DATABASE_URL=postgis://hydro:hydro@db:5432/hydroportail \
+            web python manage.py check --deploy --fail-level WARNING
+
+  image:
+    name: Image de production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Construire l'image
+        run: docker build --target prod -t django-hydroportail:ci .
+
+      - name: Démarrage et sonde de santé
+        run: |
+          docker network create ci
+          docker run -d --name db --network ci \
+            -e POSTGRES_DB=hydroportail -e POSTGRES_USER=hydro -e POSTGRES_PASSWORD=hydro \
+            imresamu/postgis:17-3.5
+          until docker exec db pg_isready -U hydro -d hydroportail; do sleep 1; done
+          docker run -d --name web --network ci -p 8000:8000 \
+            -e DJANGO_SECRET_KEY="ci-$(openssl rand -hex 32)" \
+            -e DJANGO_ALLOWED_HOSTS=localhost \
+            -e DJANGO_CSRF_TRUSTED_ORIGINS=https://localhost \
+            -e DJANGO_SECURE_SSL_REDIRECT=False \
+            -e DATABASE_URL=postgis://hydro:hydro@db:5432/hydroportail \
+            django-hydroportail:ci
+          for _ in $(seq 1 30); do curl -fsS http://localhost:8000/healthz/ && exit 0; sleep 1; done
+          docker logs web
+          exit 1
