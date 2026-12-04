@@ -23,6 +23,7 @@ DJANGO_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.gis",
 ]
 
 LOCAL_APPS = [
@@ -66,7 +67,8 @@ TEMPLATES = [
 # --- Base de données --------------------------------------------------------
 
 DATABASES = {
-    "default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
+    # PostgreSQL + PostGIS partout (dev, tests, prod). Voir compose.yaml.
+    "default": env.db("DATABASE_URL", default="postgis://hydro:hydro@localhost:5432/hydroportail"),
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
