@@ -66,5 +66,11 @@ def test_same_territory_name_is_allowed_in_another_province():
     assert Territory.objects.filter(name="Val-Bambac").count() == 2
 
 
+def test_models_are_displayed_by_name(station, sector):
+    assert str(station) == "PétroDrissu Mbamwance"
+    assert str(sector) == "Mbamwance"
+    assert str(station.station_type) == "Station-service"
+
+
 def test_station_defaults_to_operational(station):
     assert station.status == Station.Status.OPERATIONAL

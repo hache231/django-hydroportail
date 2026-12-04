@@ -158,3 +158,24 @@ def test_unknown_page_uses_custom_404(client):
 
     assert response.status_code == 404
     assert "Page introuvable" in response.content.decode()
+
+
+def test_create_superuser_sets_admin_flags():
+    admin = User.objects.create_superuser(email="admin@example.org", password=PASSWORD)
+
+    assert admin.is_staff and admin.is_superuser
+
+
+def test_create_superuser_refuses_non_staff():
+    with pytest.raises(ValueError, match="superutilisateur"):
+        User.objects.create_superuser(email="admin@example.org", password=PASSWORD, is_staff=False)
+
+
+def test_create_user_requires_an_email():
+    with pytest.raises(ValueError, match="email"):
+        User.objects.create_user(email="", password=PASSWORD)
+
+
+def test_user_is_displayed_by_full_name_or_email(user):
+    assert str(user) == "Awa Lukasse"
+    assert str(User(email="sans.nom@example.org")) == "sans.nom@example.org"

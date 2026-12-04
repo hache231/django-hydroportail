@@ -57,7 +57,7 @@ def test_filters_territories_by_province(api):
 
 
 def test_filters_sectors_by_territory(api):
-    territory = Territory.objects.first()
+    territory = Territory.objects.order_by("code")[0]
 
     data = api.get("/api/sectors", {"territory": territory.code}).json()
 
@@ -105,7 +105,7 @@ def test_station_list_runs_a_single_query(api, django_assert_num_queries):
     ],
 )
 def test_filters_stations_by_area(api, param, lookup):
-    station = Station.objects.select_related("sector__territory__province").first()
+    station = Station.objects.select_related("sector__territory__province").order_by("code")[0]
     code = {
         "province": station.sector.territory.province.code,
         "territory": station.sector.territory.code,
@@ -126,6 +126,23 @@ def test_filters_stations_by_type(api):
     assert {f["properties"]["type"] for f in data["features"]} == {"Dépôt"}
 
 
+def test_lists_station_types(api):
+    data = api.get("/api/station-types").json()
+
+    assert {t["name"] for t in data} == {"Station-service", "Dépôt", "Détaillant"}
+
+
+def test_filters_stations_by_status(api):
+    data = api.get("/api/stations", {"status": "closed"}).json()
+
+    assert data["count"] == Station.objects.filter(status="closed").count()
+    assert {f["properties"]["status"] for f in data["features"]} <= {"closed"}
+
+
+def test_rejects_unknown_status(api):
+    assert api.get("/api/stations", {"status": "inconnu"}).status_code == 422
+
+
 def test_searches_stations_by_name_or_operator(api):
     data = api.get("/api/stations", {"q": "pétrodrissu"}).json()
 
@@ -133,7 +150,7 @@ def test_searches_stations_by_name_or_operator(api):
 
 
 def test_filters_stations_inside_a_bounding_box(api):
-    sector = Sector.objects.filter(stations__isnull=False).first()
+    sector = Sector.objects.filter(stations__isnull=False).order_by("code")[0]
     bbox = ",".join(str(v) for v in sector.boundary.extent)
 
     data = api.get("/api/stations", {"bbox": bbox}).json()
