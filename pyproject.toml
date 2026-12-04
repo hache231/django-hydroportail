@@ -1,7 +1,7 @@
 [project]
 name = "hydroportail"
 version = "0.1.0"
-description = "Géoportail des stations, dépôts et points de vente d'hydrocarbures en RDC."
+description = "Géoportail Django + PostGIS des stations, dépôts et points de vente d'hydrocarbures."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
@@ -20,7 +20,11 @@ data = [
     "shapely>=2.0",
 ]
 dev = [
+    "django-stubs[compatible-mypy]>=5.1",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
     "pytest>=8.3",
+    "pytest-cov>=6.0",
     "pytest-django>=4.9",
     "ruff>=0.8",
 ]
@@ -44,3 +48,40 @@ known-first-party = ["apps", "config"]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py", "*_tests.py"]
 testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["apps", "config"]
+branch = true
+omit = [
+    "*/migrations/*",
+    "config/asgi.py",
+    "config/wsgi.py",
+    "config/settings/dev.py",
+    "config/settings/prod.py",
+    "config/settings/test.py",
+]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main"]
+files = ["apps", "config", "tests"]
+exclude = ["/migrations/"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["environ.*", "axes.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
