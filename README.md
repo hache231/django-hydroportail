@@ -82,12 +82,20 @@ Filtres de `/api/stations` : `province`, `territory`, `sector` (codes), `type` (
 ## Qualité
 
 ```bash
-docker compose exec web ruff check .
-docker compose exec web ruff format --check .
-docker compose exec web pytest
+docker compose exec web ruff check .            # lint
+docker compose exec web ruff format --check .   # formatage
+docker compose exec web mypy                    # typage (django-stubs)
+docker compose exec web pytest --cov            # tests + couverture (seuil : 95 %)
 ```
 
 Les tests tournent sur une vraie base PostGIS, comme en production.
+
+Des hooks [pre-commit](https://pre-commit.com/) vérifient chaque commit (ruff, fichiers volumineux,
+clés privées, secrets avec gitleaks). À activer une fois après le clonage :
+
+```bash
+uv run pre-commit install
+```
 
 ## Structure
 
