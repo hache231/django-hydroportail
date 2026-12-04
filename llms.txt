@@ -1,6 +1,6 @@
 # HydroPortail
 
-> Open-source Django 5.2 + GeoDjango + PostGIS geoportal for mapping fuel stations, depots and
+> Open-source Django 6.1 + GeoDjango + PostGIS geoportal for mapping fuel stations, depots and
 > retailers, with cascading filters by province, territory and sector, an interactive Leaflet
 > map and a read-only GeoJSON API (django-ninja). Ships with a fictional demo country. MIT license.
 
@@ -10,7 +10,7 @@ architecture, UX/UI, DevOps) and rewritten as a clean, tested, public codebase.
 
 Key facts:
 
-- Stack: Python 3.12, Django 5.2 LTS, PostgreSQL 17 + PostGIS 3.5, django-ninja, django-axes,
+- Stack: Python 3.12, Django 6.1, PostgreSQL 17 + PostGIS 3.5, django-ninja, django-axes,
   Leaflet 1.9 (self-hosted), Docker Compose, uv, Ruff, mypy, pytest (99 % coverage).
 - Data model: Province › Territory › Sector (MultiPolygon, SRID 4326); Station (Point) linked to
   a sector, with type, operator, status, opening hours, products, services and suppliers.

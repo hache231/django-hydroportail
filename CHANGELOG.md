@@ -3,6 +3,14 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions suivant
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Modifié
+
+- Passage de Django 5.2 LTS à Django 6.1 (contrainte `>=6.1,<6.2`), validé par la CI.
+- Actions GitHub mises à jour : `actions/checkout` v7, `astral-sh/setup-uv` v7.
+- Dependabot ne propose plus que des correctifs de Python pour l'image Docker (3.12.x).
+
 ## [1.0.0] - 2026-12-04
 
 Refonte complète de la version d'origine, à la suite d'un audit assisté par l'IA (sécurité, base
