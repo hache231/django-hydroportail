@@ -1,5 +1,7 @@
 # HydroPortail
 
+**Français** · [English](README.en.md)
+
 [![CI](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml/badge.svg)](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Django 5.2 LTS](https://img.shields.io/badge/django-5.2%20LTS-0C4B33?logo=django&logoColor=white)
@@ -45,7 +47,7 @@ démonstration. Voir [`data/demo/`](data/demo/README.md).
 - PostgreSQL 17 + PostGIS 3.5
 - django-environ, WhiteNoise, Gunicorn
 - Leaflet 1.9 et Leaflet.markercluster, auto-hébergés (aucun CDN)
-- Docker Compose, uv, Ruff, pytest
+- Docker Compose, uv, Ruff, mypy, pytest
 
 ## Démarrage rapide
 
@@ -70,7 +72,8 @@ des données réelles, définir `MAP_TILE_URL` et `MAP_TILE_ATTRIBUTION` (voir `
 ## API
 
 API JSON en lecture seule ([django-ninja](https://django-ninja.dev/)), réservée aux utilisateurs
-connectés. Documentation OpenAPI interactive sur `/api/docs` (membres du staff).
+connectés. Documentation OpenAPI interactive sur `/api/docs` (membres du staff) ; schéma
+versionné dans [docs/openapi.json](docs/openapi.json).
 
 | Méthode | Route | Description |
 |---|---|---|
@@ -137,6 +140,12 @@ docs/            # déploiement, illustrations et captures
 tests/
 ```
 
+## Contribuer
+
+Les contributions sont les bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md) et le
+[code de conduite](CODE_OF_CONDUCT.md). Pour une faille de sécurité, suivre [SECURITY.md](SECURITY.md).
+Historique des versions : [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
-MIT
+[MIT](LICENSE)
