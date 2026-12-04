@@ -1,7 +1,8 @@
 # HydroPortail
 
-Géoportail de visualisation des stations-service, dépôts et points de vente d'hydrocarbures en
-République démocratique du Congo, avec filtrage par province, territoire et secteur.
+Géoportail de visualisation des stations-service, dépôts et points de vente d'hydrocarbures à
+l'échelle d'un pays, avec filtrage par province, territoire et secteur. Conçu à l'origine pour la
+RDC, il est livré avec un pays fictif pour la démonstration.
 
 > 🚧 Refonte en cours : la structure du projet est en place, les fonctionnalités sont réintégrées
 > progressivement.
@@ -24,31 +25,37 @@ démonstration. Voir [`data/demo/`](data/demo/README.md).
 
 ## Stack
 
-- Python 3.12, Django 5.2 LTS
-- PostgreSQL (SQLite en développement local)
+- Python 3.12, Django 5.2 LTS, GeoDjango
+- PostgreSQL 17 + PostGIS 3.5
 - django-environ, WhiteNoise, Gunicorn
-- uv, Ruff, pytest
+- Docker Compose, uv, Ruff, pytest
 
 ## Démarrage rapide
 
-Prérequis : [uv](https://docs.astral.sh/uv/).
+Prérequis : [Docker](https://docs.docker.com/get-docker/) avec Docker Compose. Rien d'autre à
+installer : Django, GDAL et PostGIS tournent dans des conteneurs.
 
 ```bash
-git clone <url-du-depot> hydroportail
-cd hydroportail
-cp .env.example .env
-uv sync
-uv run python manage.py migrate
-uv run python manage.py runserver
+git clone https://github.com/hache231/django-hydroportail.git
+cd django-hydroportail
+docker compose up -d
+docker compose exec web python manage.py migrate
+docker compose exec web python manage.py load_demo_data
+docker compose exec web python manage.py createsuperuser
 ```
+
+L'application est servie sur <http://localhost:8000> (administration : `/admin/`). Si le port
+8000 est déjà pris, lancer `WEB_PORT=8010 docker compose up -d`.
 
 ## Qualité
 
 ```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest
+docker compose exec web ruff check .
+docker compose exec web ruff format --check .
+docker compose exec web pytest
 ```
+
+Les tests tournent sur une vraie base PostGIS, comme en production.
 
 ## Structure
 
