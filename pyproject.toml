@@ -1,6 +1,6 @@
 [project]
 name = "hydroportail"
-version = "0.1.0"
+version = "1.0.0"
 description = "Géoportail Django + PostGIS des stations, dépôts et points de vente d'hydrocarbures."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
