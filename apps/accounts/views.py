@@ -1,3 +1,5 @@
+from typing import cast
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
@@ -7,6 +9,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
 from .forms import LoginForm, SignUpForm
+from .models import User
 
 
 class LoginView(auth_views.LoginView):
@@ -36,8 +39,7 @@ class SignUpView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        login(self.request, self.object, backend="django.contrib.auth.backends.ModelBackend")
-        messages.success(
-            self.request, f"Bienvenue, {self.object.first_name} ! Votre compte est créé."
-        )
+        user = cast(User, self.object)
+        login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
+        messages.success(self.request, f"Bienvenue, {user.first_name} ! Votre compte est créé.")
         return response

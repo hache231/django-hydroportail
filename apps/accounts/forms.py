@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING, Any
+
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserChangeForm, UserCreationForm
 
@@ -5,6 +7,10 @@ from .models import User
 
 
 class EmailNormalizationMixin:
+    if TYPE_CHECKING:
+        cleaned_data: dict[str, Any]
+        instance: User
+
     def clean_email(self) -> str:
         email = self.cleaned_data["email"].strip().lower()
         queryset = User.objects.filter(email__iexact=email)

@@ -7,6 +7,7 @@ Les vues et l'API passent par ces fonctions : la logique de filtrage et les opti
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from django.contrib.gis.geos import Polygon
 from django.db.models import Q, QuerySet
@@ -81,11 +82,15 @@ def get_station(code: str) -> Station:
     )
 
 
-AREA_MODELS = {"province": Province, "territory": Territory, "sector": Sector}
+AREA_MODELS: dict[str, type[Province] | type[Territory] | type[Sector]] = {
+    "province": Province,
+    "territory": Territory,
+    "sector": Sector,
+}
 PARENT_FIELD = {"territory": "province__code", "sector": "territory__code"}
 
 
-def list_boundaries(level: str, parent: str | None = None) -> QuerySet:
+def list_boundaries(level: str, parent: str | None = None) -> QuerySet[Any]:
     model = AREA_MODELS[level]
     queryset = model.objects.only("code", "name", "boundary").order_by("name")
     if parent and level in PARENT_FIELD:

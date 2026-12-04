@@ -50,10 +50,11 @@ def _boundary(feature: dict) -> MultiPolygon:
 
 def _area_fields(feature: dict) -> dict:
     props = feature["properties"]
+    lon, lat = props["centroid"]
     return {
         "name": props["name"],
         "boundary": _boundary(feature),
-        "centroid": Point(*props["centroid"], srid=SRID),
+        "centroid": Point(lon, lat, srid=SRID),
     }
 
 
@@ -93,6 +94,7 @@ def import_dataset(directory: Path) -> ImportReport:
     stations = _features(directory, "stations")
     for feature in stations:
         props = feature["properties"]
+        lon, lat = feature["geometry"]["coordinates"]
         station, _ = Station.objects.update_or_create(
             code=props["code"],
             defaults={
@@ -101,7 +103,7 @@ def import_dataset(directory: Path) -> ImportReport:
                 "operator": Operator.objects.get_or_create(name=props["operator"])[0],
                 "sector": sectors[props["sector_code"]],
                 "address": props["address"],
-                "location": Point(*feature["geometry"]["coordinates"], srid=SRID),
+                "location": Point(lon, lat, srid=SRID),
                 "status": STATUS_BY_LABEL[props["status"]],
                 "storage_capacity_m3": props.get("storage_capacity_m3"),
                 "opening_time": _time(props.get("opening_time")),
