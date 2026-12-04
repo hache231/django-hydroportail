@@ -1,5 +1,10 @@
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.http import require_GET
+from django.views.generic import TemplateView
+
+
+class HomeView(TemplateView):
+    template_name = "core/home.html"
 
 
 @require_GET

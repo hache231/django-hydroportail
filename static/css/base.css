@@ -1,0 +1,146 @@
+/* Styles de base. Le système de design complet arrive avec la refonte de l'interface. */
+:root {
+  --hydro-900: #0b2a3c;
+  --hydro-700: #0a5670;
+  --hydro-600: #0e6e8c;
+  --hydro-100: #e3f1f5;
+  --fuel-500: #f2a900;
+  --surface: #ffffff;
+  --background: #f6f8fa;
+  --text: #13232c;
+  --muted: #4a5d68;
+  --danger: #b42318;
+  --success: #067647;
+  --radius: 10px;
+  --focus: 3px solid var(--fuel-500);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+a { color: var(--hydro-700); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: .5rem 1rem;
+  background: var(--hydro-900);
+  color: #fff;
+  border-radius: var(--radius);
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1.25rem;
+  background: var(--hydro-900);
+}
+.site-header a, .site-header .link-button { color: #fff; }
+.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.nav a[aria-current="page"] { text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.nav form { margin: 0; }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+main { flex: 1; }
+main:focus { outline: none; }
+.container { width: min(100% - 2rem, 64rem); margin: 2rem auto; }
+
+.site-footer { padding: 1rem 1.25rem; color: var(--muted); font-size: .875rem; text-align: center; }
+
+.messages { width: min(100% - 2rem, 64rem); margin: 1rem auto 0; }
+.message {
+  margin: 0 0 .5rem;
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--hydro-100);
+  border-left: 4px solid var(--hydro-600);
+}
+.message--success { border-color: var(--success); }
+.message--error { border-color: var(--danger); }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgb(11 42 60 / 0.12);
+}
+.card--narrow { max-width: 28rem; margin-inline: auto; }
+.card h1 { margin-top: 0; font-size: 1.5rem; }
+.card__footer { margin-bottom: 0; color: var(--muted); }
+.lead { color: var(--muted); font-size: 1.05rem; }
+
+.hero { padding: 3rem 0; max-width: 42rem; }
+.hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; color: var(--hydro-900); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.button {
+  display: inline-block;
+  padding: .7rem 1.2rem;
+  border: 2px solid var(--hydro-600);
+  border-radius: var(--radius);
+  background: var(--hydro-600);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--hydro-700); border-color: var(--hydro-700); }
+.button--ghost { background: transparent; color: var(--hydro-700); }
+.button--ghost:hover { background: var(--hydro-100); }
+.button--small { padding: .35rem .8rem; }
+.site-header .button--small { background: var(--fuel-500); border-color: var(--fuel-500); color: var(--hydro-900); }
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.field input, .field select {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid #8fa3ad;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.field .helptext, .field [id$="_helptext"] { color: var(--muted); font-size: .875rem; }
+.field .helptext ul, .field [id$="_helptext"] ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+.field--error input { border-color: var(--danger); }
+.errorlist { list-style: none; margin: .25rem 0; padding: 0; color: var(--danger); font-size: .9rem; }
+.form-errors {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  background: #fef3f2;
+  color: var(--danger);
+}
+.form-errors p { margin: 0; }

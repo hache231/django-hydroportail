@@ -1,0 +1,52 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HydroPortail{% endblock %} · HydroPortail</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="{% url 'core:home' %}">HydroPortail</a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav">
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'geoportal:map' %}" {% if request.resolver_match.view_name == 'geoportal:map' %}aria-current="page"{% endif %}>Carte</a></li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="link-button">Se déconnecter</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}" {% if request.resolver_match.view_name == 'accounts:login' %}aria-current="page"{% endif %}>Se connecter</a></li>
+          <li><a class="button button--small" href="{% url 'accounts:signup' %}">Créer un compte</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  {% if messages %}
+    <div class="messages" role="status">
+      {% for message in messages %}
+        <p class="message message--{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="contenu" class="{% block main_class %}container{% endblock %}" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <p>HydroPortail · données de démonstration fictives</p>
+  </footer>
+  {% endblock %}
+</body>
+</html>

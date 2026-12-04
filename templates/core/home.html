@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="titre-accueil">
+  <h1 id="titre-accueil">Localisez les stations, dépôts et points de vente d'hydrocarbures</h1>
+  <p class="lead">
+    HydroPortail cartographie le réseau de distribution de carburant et permet de le filtrer par
+    province, territoire et secteur.
+  </p>
+  <div class="hero__actions">
+    {% if user.is_authenticated %}
+      <a class="button" href="{% url 'geoportal:map' %}">Ouvrir la carte</a>
+    {% else %}
+      <a class="button" href="{% url 'accounts:signup' %}">Créer un compte</a>
+      <a class="button button--ghost" href="{% url 'accounts:login' %}">Se connecter</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
