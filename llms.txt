@@ -1,0 +1,44 @@
+# HydroPortail
+
+> Open-source Django 5.2 + GeoDjango + PostGIS geoportal for mapping fuel stations, depots and
+> retailers, with cascading filters by province, territory and sector, an interactive Leaflet
+> map and a read-only GeoJSON API (django-ninja). Ships with a fictional demo country. MIT license.
+
+Originally built between December 2024 and January 2025 for the Democratic Republic of the Congo,
+the project was re-audited in December 2026 with the help of AI (security, database,
+architecture, UX/UI, DevOps) and rewritten as a clean, tested, public codebase.
+
+Key facts:
+
+- Stack: Python 3.12, Django 5.2 LTS, PostgreSQL 17 + PostGIS 3.5, django-ninja, django-axes,
+  Leaflet 1.9 (self-hosted), Docker Compose, uv, Ruff, mypy, pytest (99 % coverage).
+- Data model: Province › Territory › Sector (MultiPolygon, SRID 4326); Station (Point) linked to
+  a sector, with type, operator, status, opening hours, products, services and suppliers.
+- Security: email login with brute-force lockout, POST-only logout, HTTPS/HSTS/CSP in production,
+  no inline JavaScript, secrets from environment variables, gitleaks and pip-audit in CI.
+- Demo data: "République démocratique de Drissu", an entirely fictional country (12 provinces,
+  50 territories, 172 sectors, 48 stations) placed in empty South Atlantic ocean.
+
+## Docs
+
+- [README (français)](https://github.com/hache231/django-hydroportail/blob/main/README.md): overview, quick start, API, quality tooling
+- [README (English)](https://github.com/hache231/django-hydroportail/blob/main/README.en.md): same content in English
+- [Deployment guide](https://github.com/hache231/django-hydroportail/blob/main/docs/deploiement.md): single-server production with Caddy, Gunicorn and PostGIS
+- [Demo dataset](https://github.com/hache231/django-hydroportail/blob/main/data/demo/README.md): GeoJSON schema of the fictional country
+
+## API
+
+- [OpenAPI schema](https://github.com/hache231/django-hydroportail/blob/main/docs/openapi.json): `/api/provinces`, `/api/territories`, `/api/sectors`, `/api/station-types`, `/api/boundaries/{level}`, `/api/stations` (GeoJSON, filters: province, territory, sector, type, status, q, bbox, limit), `/api/stations/{code}`
+
+## Code
+
+- [AGENTS.md](https://github.com/hache231/django-hydroportail/blob/main/AGENTS.md): commands, layout and conventions for coding agents
+- [Models](https://github.com/hache231/django-hydroportail/blob/main/apps/geoportal/models.py): GeoDjango models
+- [API](https://github.com/hache231/django-hydroportail/blob/main/apps/geoportal/api.py): django-ninja endpoints
+- [Map](https://github.com/hache231/django-hydroportail/blob/main/static/js/map.js): Leaflet front-end
+
+## Optional
+
+- [Contributing](https://github.com/hache231/django-hydroportail/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/hache231/django-hydroportail/blob/main/SECURITY.md)
+- [Changelog](https://github.com/hache231/django-hydroportail/blob/main/CHANGELOG.md)
