@@ -2,7 +2,7 @@
 
 # Image unique pour le développement et la production : Python 3.12 + bibliothèques
 # géospatiales (GDAL, GEOS, PROJ) requises par GeoDjango.
-FROM python:3.12-slim-trixie AS base
+FROM python:3.15-slim-trixie AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
