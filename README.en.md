@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml/badge.svg)](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
-![Django 5.2 LTS](https://img.shields.io/badge/django-5.2%20LTS-0C4B33?logo=django&logoColor=white)
+![Django 6.1](https://img.shields.io/badge/django-6.1-0C4B33?logo=django&logoColor=white)
 ![PostGIS](https://img.shields.io/badge/PostGIS-3.5-336791?logo=postgresql&logoColor=white)
 ![Coverage](https://img.shields.io/badge/coverage-99%25-brightgreen)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -44,7 +44,7 @@ generated for demonstration and placed in empty South Atlantic ocean. See
 
 ## Stack
 
-- Python 3.12, Django 5.2 LTS, GeoDjango
+- Python 3.12, Django 6.1, GeoDjango
 - PostgreSQL 17 + PostGIS 3.5
 - django-ninja, django-axes, django-environ, WhiteNoise, Gunicorn
 - Leaflet 1.9 and Leaflet.markercluster, self-hosted (no CDN)

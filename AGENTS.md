@@ -4,7 +4,7 @@ Guide for AI coding agents (and humans) working on this repository.
 
 ## Project
 
-HydroPortail: a Django 5.2 + GeoDjango/PostGIS geoportal that maps fuel stations, depots and
+HydroPortail: a Django 6.1 + GeoDjango/PostGIS geoportal that maps fuel stations, depots and
 retailers, filterable by province › territory › sector. Ships with a **fictional** demo country
 (République démocratique de Drissu) — the repository must never contain real data.
 

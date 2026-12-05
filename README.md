@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml/badge.svg)](https://github.com/hache231/django-hydroportail/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
-![Django 5.2 LTS](https://img.shields.io/badge/django-5.2%20LTS-0C4B33?logo=django&logoColor=white)
+![Django 6.1](https://img.shields.io/badge/django-6.1-0C4B33?logo=django&logoColor=white)
 ![PostGIS](https://img.shields.io/badge/PostGIS-3.5-336791?logo=postgresql&logoColor=white)
 ![Couverture](https://img.shields.io/badge/couverture-99%25-brightgreen)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
@@ -43,7 +43,7 @@ démonstration. Voir [`data/demo/`](data/demo/README.md).
 
 ## Stack
 
-- Python 3.12, Django 5.2 LTS, GeoDjango
+- Python 3.12, Django 6.1, GeoDjango
 - PostgreSQL 17 + PostGIS 3.5
 - django-environ, WhiteNoise, Gunicorn
 - Leaflet 1.9 et Leaflet.markercluster, auto-hébergés (aucun CDN)
